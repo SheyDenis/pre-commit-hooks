@@ -7,7 +7,7 @@
 - id: symbolic-links-hook
   stages: [ commit ]
   description: Prevent committing symbolic links
-  entry: personal_pre_commit_hooks/hooks/symbolic_links.sh
-  language: script
+  entry: symbolic_links_hook
+  language: python
   name: symbolic-links-hook
   types: [ symlink ]
