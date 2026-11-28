@@ -6,6 +6,14 @@ Git hooks for personal use based on https://github.com/pre-commit/pre-commit .
 
 - `dev-marker-hook` - Prevent committing "dev markers".
 - `symbolic-links-hook` - Prevent committing symbolic links.
+    - `--required-symlink=PATH` - Optional, can be repeated. `PATH`, relative to the repository root, must be a symbolic
+      link, both on disk and in the git index: the hook allows it, and fails if it is missing or not a symbolic link. Its
+      target is not checked.
+
+      ```yaml
+      - id: symbolic-links-hook
+        args: [ --required-symlink=path/to/first_link, --required-symlink=path/to/second_link ]
+      ```
 
 ### Development
 

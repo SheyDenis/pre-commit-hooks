@@ -11,3 +11,5 @@
   language: python
   name: symbolic-links-hook
   types: [ symlink ]
+  # Required symlinks must be checked even if no symlink changed.
+  always_run: true
