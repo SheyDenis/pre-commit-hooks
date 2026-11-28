@@ -1,11 +1,12 @@
+"""Subprocess helpers."""
+
 import subprocess
-from typing import List, Optional, Union
 
 from personal_pre_commit_hooks.utilities.logger import global_logger as logger
 from personal_pre_commit_hooks.utilities.models import CmdOutput
 
 
-def run_cmd(cmd: Union[List[str], str], **kwargs) -> subprocess.Popen:
+def run_cmd(cmd: list[str] | str, **kwargs) -> subprocess.Popen:
     """Run command using subprocess package."""
     if isinstance(cmd, list):
         cmd = ' '.join(cmd)
@@ -19,13 +20,12 @@ def run_cmd(cmd: Union[List[str], str], **kwargs) -> subprocess.Popen:
     return subprocess.Popen(cmd, **popen_kwargs)
 
 
-# pylint: disable-next=unused-argument
 def wait_to_finish(proc: subprocess.Popen, timeout_seconds: int = 15) -> CmdOutput:
     """Wait for process to finish with a timeout."""
     cmd_stdout, cmd_stderr = proc.communicate(timeout=timeout_seconds)
 
-    cmd_stdout_str: Optional[str] = None
-    cmd_stderr_str: Optional[str] = None
+    cmd_stdout_str: str | None = None
+    cmd_stderr_str: str | None = None
     if cmd_stdout is not None:
         cmd_stdout_str = cmd_stdout.decode('utf8')
     if cmd_stderr is not None:
