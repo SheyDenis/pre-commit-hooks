@@ -21,6 +21,3 @@ indent_size = 2
 [{*.yaml,*.yml}]
 indent_size = 2
 ij_visual_guides =
-
-[Makefile]
-indent_style = tab
