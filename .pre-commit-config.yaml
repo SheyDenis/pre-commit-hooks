@@ -2,7 +2,7 @@
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v5.0.0
     hooks:
       - id: check-added-large-files
       - id: check-shebang-scripts-are-executable
@@ -10,57 +10,43 @@ repos:
       - id: check-yaml
       - id: double-quote-string-fixer
       - id: end-of-file-fixer
+      # `--fix=lf` also catches files that only use CRLF, which are not "mixed".
+      - id: mixed-line-ending
+        args: [ --fix=lf ]
       - id: no-commit-to-branch
         args: [ --branch, master ]
       - id: trailing-whitespace
   - repo: local
     hooks:
-      - id: clang-format-hook
-        entry: clang_format_hook
-        language: python
-        name: clang-format-hook
-        types: [ c++ ]
       - id: dev-marker-hook
         entry: dev_marker_hook
         language: python
         name: dev-marker-hook
-      - id: isort-hook
-        entry: isort_hook
-        language: python
-        minimum_pre_commit_version: 2.9.0
-        name: isort-hook
-        types_or: [ python, pyi ]
-      - id: line-endings-hook
-        entry: line_endings_hook
-        language: python
-        name: line-endings-hook
-      - id: mypy-hook
-        entry: mypy_hook
-        language: python
-        minimum_pre_commit_version: 2.9.0
-        name: mypy-hook
-        types_or: [ python, pyi ]
-      - id: pylint-hook
-        entry: pylint_hook
-        language: python
-        minimum_pre_commit_version: 2.9.0
-        name: pylint-hook
-        types_or: [ python, pyi ]
-        args: [ --fail-under, "8" ]
       - id: symbolic-links-hook
-        entry: personal_pre_commit_hooks/hooks/symbolic_links.sh
-        language: script
+        entry: symbolic_links_hook
+        language: python
         name: symbolic-links-hook
         types: [ symlink ]
-      - id: xenon-hook
-        entry: xenon_hook
-        language: python
-        minimum_pre_commit_version: 2.9.0
-        name: xenon-hook
+        # Required symlinks must be checked even if no symlink changed.
+        always_run: true
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # `ruff-check --fix` must run before `ruff-format`. Config: ruff.toml
+      - id: ruff-check
+        args: [ --fix ]
         types_or: [ python, pyi ]
-      - id: yapf-hook
-        entry: yapf_hook
-        language: python
-        minimum_pre_commit_version: 2.9.0
-        name: yapf-hook
+      - id: ruff-format
         types_or: [ python, pyi ]
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      # The empty list drops the hook's default args.
+      - id: mypy
+        args: [ ]
+  - repo: https://github.com/rubik/xenon
+    rev: v0.9.3
+    hooks:
+      # xenon has no config file support, so these args are its config.
+      - id: xenon
+        args: [ --max-absolute=B, --max-modules=B, --max-average=B ]

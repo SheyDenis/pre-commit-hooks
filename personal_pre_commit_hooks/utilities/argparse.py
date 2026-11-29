@@ -1,3 +1,5 @@
+"""Command line argument parsing."""
+
 from argparse import ArgumentParser
 
 from personal_pre_commit_hooks.utilities.constants import LOGGER_DEBUG_ARG

@@ -1,7 +1,10 @@
+"""Hook preventing dev markers from being committed."""
+
+import pathlib
 import re
 import sys
 from argparse import Namespace
-from typing import Dict, Final, List, Tuple
+from typing import Final
 
 from personal_pre_commit_hooks.utilities.argparse import get_base_parser
 from personal_pre_commit_hooks.utilities.git import get_staged_diff, get_staged_files
@@ -10,26 +13,26 @@ from personal_pre_commit_hooks.utilities.output_utils import output_hook_error
 
 HOOK_NAME: Final[str] = 'dev-marker'
 
-DEV_MARKER_EXPRS: Final[Dict[bool, Tuple[re.Pattern, ...]]] = {
+DEV_MARKER_EXPRS: Final[dict[bool, tuple[re.Pattern, ...]]] = {
     False: (re.compile(r'^.*([^\s]+ DEV MARKER.*$)'),),
     True: (re.compile(r'^\+.*([^\s]+ DEV MARKER.*$)'),),
 }
 
-# pylint: disable=missing-function-docstring
-
 
 def parse_arguments() -> Namespace:
+    """Parse the command line arguments."""
     base_parse = get_base_parser()
     return base_parse.parse_args()
 
 
 def check_containing_dev_marker(filename: str, check_staged: bool = True) -> FileCheckResult:
-    dev_marker_lines: List[str] = []
+    """Check a file, or only its staged added lines, for dev markers."""
+    dev_marker_lines: list[str] = []
     res: bool = False
 
-    lines_to_check: List[str]
+    lines_to_check: list[str]
     if not check_staged:
-        with open(filename, 'r', encoding='utf8') as fh:
+        with pathlib.Path(filename).open('r', encoding='utf8') as fh:
             lines_to_check = fh.readlines()
     else:
         lines_to_check = get_staged_diff(filename)
@@ -42,11 +45,13 @@ def check_containing_dev_marker(filename: str, check_staged: bool = True) -> Fil
                 res = True
                 break
 
-    return FileCheckResult(file_name=filename, failed=res, cmd='-',
-                           hook_output=f'Found [{len(dev_marker_lines)}] dev markers in file [{filename}]')
+    return FileCheckResult(
+        file_name=filename, failed=res, cmd='-', hook_output=f'Found [{len(dev_marker_lines)}] dev markers in file [{filename}]'
+    )
 
 
 def main() -> int:
+    """Run the hook on the given files."""
     args: Namespace = parse_arguments()
 
     rc: int = 0
