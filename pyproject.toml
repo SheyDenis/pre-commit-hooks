@@ -6,7 +6,7 @@ authors = [{ name = "SheyDenis" }]
 readme = "README.md"
 license = "Unlicense"
 license-files = ["LICENSE"]
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
@@ -30,6 +30,10 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "personal_pre_commit_hooks"
 module-root = ""
+
+[tool.mypy]
+# Check against the oldest supported version, whichever version runs mypy.
+python_version = "3.13"
 
 [tool.poe.tasks.check]
 help = "Run the lint, format, type and complexity checks, without changing anything"

@@ -1,5 +1,5 @@
 # Ruff replaces isort, yapf and pylint.
-target-version = "py314"
+target-version = "py313"
 line-length = 140
 indent-width = 4
 extend-exclude = [".build", ".claude", ".venv"]
