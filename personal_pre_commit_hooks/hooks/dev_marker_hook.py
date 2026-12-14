@@ -6,7 +6,7 @@ import sys
 from argparse import Namespace
 from typing import Final
 
-from personal_pre_commit_hooks.utilities.argparse import get_base_parser
+from personal_pre_commit_hooks.utilities.argparse import get_base_parser, is_excluded
 from personal_pre_commit_hooks.utilities.git import get_staged_diff, get_staged_files
 from personal_pre_commit_hooks.utilities.models import FileCheckResult
 from personal_pre_commit_hooks.utilities.output_utils import output_hook_error
@@ -57,6 +57,8 @@ def main() -> int:
     rc: int = 0
     staged_files = get_staged_files()
     for staged_file in args.filenames:
+        if is_excluded(staged_file, args.excludes):
+            continue
         staged: bool = staged_file in staged_files  # If hook is running on all files and not as a pre-commit.
         res: FileCheckResult = check_containing_dev_marker(staged_file, staged)
         if not res.failed:
