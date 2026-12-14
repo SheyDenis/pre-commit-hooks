@@ -5,7 +5,7 @@ import sys
 from argparse import Namespace
 from typing import Final
 
-from personal_pre_commit_hooks.utilities.argparse import get_base_parser
+from personal_pre_commit_hooks.utilities.argparse import get_base_parser, is_excluded
 from personal_pre_commit_hooks.utilities.git import get_index_mode
 from personal_pre_commit_hooks.utilities.models import FileCheckResult
 from personal_pre_commit_hooks.utilities.output_utils import output_hook_error
@@ -69,7 +69,11 @@ def main() -> int:
     # Required symlinks are checked even if not passed as filenames, as they may have been deleted or replaced by regular files.
     required_symlinks: dict[pathlib.Path, None] = dict.fromkeys(args.required_symlinks)
     results: list[FileCheckResult] = [check_required_symlink(path) for path in required_symlinks]
-    results += [check_symbolic_link(filename) for filename in args.filenames if pathlib.Path(filename) not in required_symlinks]
+    results += [
+        check_symbolic_link(filename)
+        for filename in args.filenames
+        if pathlib.Path(filename) not in required_symlinks and not is_excluded(filename, args.excludes)
+    ]
 
     rc: int = 0
     for res in results:

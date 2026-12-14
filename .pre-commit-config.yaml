@@ -44,6 +44,7 @@ repos:
       # The empty list drops the hook's default args.
       - id: mypy
         args: [ ]
+        additional_dependencies: [ pytest ]
   - repo: https://github.com/rubik/xenon
     rev: v0.9.3
     hooks:
